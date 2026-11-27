@@ -1,10 +1,12 @@
 #ifndef CALC_H
 #define CALC_H
 
-int sum(int a, int b);
+long long sum(int a, int b);
 int is_number(char text[]);
-int subtract(int a, int b);
-int multiply(int a, int b);
-int modulo(int a, int b);
+long long subtract(int a, int b);
+long long multiply(int a, int b);
+long long modulo(int a, int b);
+char decode_char(int result, int key);
+void print_text(const char text[]);
 
 #endif
