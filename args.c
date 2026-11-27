@@ -52,6 +52,17 @@ int main(int argc, char *argv[])
 			int key = atoi(argv[argc - 1]);
 			printf("key = %d\n", key);
 
+			int count = (argc - 3) / 3;
+			char *text = malloc((count + 1) * sizeof(char));
+
+			if (text == NULL)
+			{
+				printf("Memory allocation failed\n");
+				return 1;
+			}
+
+			int j = 0;
+
 			int i = 1;
 			while (i < argc - 2)
 		{
@@ -62,12 +73,14 @@ int main(int argc, char *argv[])
 		if (is_number(argv[i]) == 0)
 		{
 			printf("Invalid first number\n");
+			free(text);
 			return 1;
 		}
 
 		if (is_number(argv[i + 2]) == 0)
 		{
 			printf("Invalid second number\n");
+			free(text);
 			return 1;
 		}
 
@@ -77,12 +90,14 @@ int main(int argc, char *argv[])
 		if (argv[i + 1][0] == '\0')
 		{
 			printf("Empty operation\n");
+			free(text);
 			return 1;
 		}
 
 		if (argv[i + 1][1] != '\0')
 		{
 			printf("Opperation must contain one character\n");
+			free(text);
 			return 1;
 		}
 
@@ -110,6 +125,7 @@ int main(int argc, char *argv[])
 			if (b == 0)
 			{
 			printf("Error division by zero \n");
+			free(text);
 			return 1;
 			}
 
@@ -122,14 +138,20 @@ int main(int argc, char *argv[])
 		else 
 		{
 			printf("Unknown operation\n");
+			free(text);
 			return 1;
 		}
 
 		printf("result = %d\n", result);
-		printf("Decoded character = %c\n", result - key);
+		text[j] = result - key;
+		j = j + 1;
 
 		i = i + 3;
 		}
+
+			text[j] = '\0';
+			printf("Decoded text = %s\n", text);
+			free(text);
 	}
 
 	else 
