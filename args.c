@@ -33,7 +33,6 @@ int is_number(char text[])
 
 int main(int argc, char *argv[])
 {
-	printf("argc = %d\n", argc);
 
 	if (argc >= 6 && (argc - 3) % 3 == 0)
 		{
@@ -50,7 +49,6 @@ int main(int argc, char *argv[])
 			}
 
 			int key = atoi(argv[argc - 1]);
-			printf("key = %d\n", key);
 
 			int count = (argc - 3) / 3;
 			char *text = malloc((count + 1) * sizeof(char));
@@ -66,9 +64,6 @@ int main(int argc, char *argv[])
 			int i = 1;
 			while (i < argc - 2)
 		{
-		printf("argv[1] = %s\n", argv[i]);
-		printf("argv[2] = %s\n", argv[i + 1]);
-		printf("argv[3] = %s\n", argv[i + 2]);
 
 		if (is_number(argv[i]) == 0)
 		{
@@ -142,7 +137,7 @@ int main(int argc, char *argv[])
 			return 1;
 		}
 
-		printf("result = %d\n", result);
+		printf("%d. result = %d\n", j + 1, result);
 		text[j] = result - key;
 		j = j + 1;
 
