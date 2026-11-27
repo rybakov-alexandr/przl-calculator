@@ -1,5 +1,35 @@
 #include <stdio.h>
 #include <stdlib.h>
+
+int sum(int a, int b)
+	{
+		return a + b;
+	}
+
+int is_number(char text[])
+{
+	int i = 0;
+	if (text[0] == '-')
+	{
+		i = 1;
+	}
+	if (text[i] == '\0')
+	{
+		return 0;
+	}
+
+	while (text[i] != '\0')
+	{
+		if (text[i] < '0' || text[i] > '9')
+		{
+			return 0;
+		}
+		i = i + 1;
+	}
+
+	return 1;
+}
+
 int main(int argc, char *argv[])
 {
 	printf("argc = %d\n", argc);
@@ -9,55 +39,22 @@ int main(int argc, char *argv[])
 		printf("argv[1] = %s\n", argv[1]);
 		printf("argv[2] = %s\n", argv[2]);
 		printf("argv[3] = %s\n", argv[3]);
-		int i = 0;
 
-		if (argv[1][0] == '-')
+		if (is_number(argv[1]) == 0)
 		{
-			i = 1;
-		}
-
-		if (argv[1][i] == '\0')
-		{
-			printf("invalid number\n");
+			printf("Invalid first number\n");
 			return 1;
 		}
 
-		while (argv[1][i] != '\0')
+		if (is_number(argv[3]) == 0)
 		{
-			if (argv[1][i] < '0' || argv[1][i] > '9')
-				{
-				printf("Invalid number\n");
-				return 1;
-				}
-			i = i + 1;	
-		}
-
-		i = 0;
-
-		if (argv[3][0] == '-')
-		{
-			i = 1;
-		}
-
-		if (argv[3][i] == '\0')
-		{
-			printf("Invalid number\n");
+			printf("Invalid second number\n");
 			return 1;
-		}
-
-		 
-		while (argv[3][i] != '\0')
-		{
-			if (argv[3][i] < '0' || argv[3][i] > '9')
-			{
-				printf("Invalid number\n");
-					return 1;
-			}
-			i = i + 1;
 		}
 
 		int a = atoi(argv[1]);
 		int b = atoi(argv[3]);
+
 		if (argv[2][0] == '\0')
 		{
 			printf("Empty operation\n");
@@ -69,19 +66,24 @@ int main(int argc, char *argv[])
 			printf("Opperation must contain one character\n");
 			return 1;
 		}
+
 		char operation = argv[2][0];
+
 		if (operation == '+')
 		{
-			printf("result = %d\n", a + b);
+			printf("result = %d\n", sum(a, b));
 		}
+
 		else if (operation == '-') 
 		{
 			printf("result = %d\n", a - b);
 		}
+
 		else if (operation == '*')
 		{
 			printf("result = %d\n", a * b);
 		}
+
 		else if (operation == '%')
 		{
 			if (b == 0)
@@ -93,14 +95,17 @@ int main(int argc, char *argv[])
 				printf("result = %d\n", a % b);
 			}
 		}
+
 		else 
 		{
 			printf("Unknown operation\n");
 		}
 	}
+
 	else 
 	{
 		printf("Wrong number of argument\n");
 	}
+
 	return 0;
 }
