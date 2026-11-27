@@ -34,40 +34,43 @@ int main(int argc, char *argv[])
 {
 	printf("argc = %d\n", argc);
 
-	if (argc == 4)
-	{
-		printf("argv[1] = %s\n", argv[1]);
-		printf("argv[2] = %s\n", argv[2]);
-		printf("argv[3] = %s\n", argv[3]);
+	if (argc >= 4 && (argc - 1) % 3 == 0)
+		{
+			int i = 1;
+			while (i < argc)
+		{
+		printf("argv[1] = %s\n", argv[i]);
+		printf("argv[2] = %s\n", argv[i + 1]);
+		printf("argv[3] = %s\n", argv[i + 2]);
 
-		if (is_number(argv[1]) == 0)
+		if (is_number(argv[i]) == 0)
 		{
 			printf("Invalid first number\n");
 			return 1;
 		}
 
-		if (is_number(argv[3]) == 0)
+		if (is_number(argv[i + 2]) == 0)
 		{
 			printf("Invalid second number\n");
 			return 1;
 		}
 
-		int a = atoi(argv[1]);
-		int b = atoi(argv[3]);
+		int a = atoi(argv[i]);
+		int b = atoi(argv[i + 2]);
 
-		if (argv[2][0] == '\0')
+		if (argv[i + 1][0] == '\0')
 		{
 			printf("Empty operation\n");
 			return 1;
 		}
 
-		if (argv[2][1] != '\0')
+		if (argv[i + 1][1] != '\0')
 		{
 			printf("Opperation must contain one character\n");
 			return 1;
 		}
 
-		char operation = argv[2][0];
+		char operation = argv[i + 1][0];
 
 		if (operation == '+')
 		{
@@ -99,6 +102,9 @@ int main(int argc, char *argv[])
 		else 
 		{
 			printf("Unknown operation\n");
+		}
+
+		i = i + 3;
 		}
 	}
 
