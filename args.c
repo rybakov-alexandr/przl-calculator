@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 int sum(int a, int b)
 	{
@@ -34,10 +35,25 @@ int main(int argc, char *argv[])
 {
 	printf("argc = %d\n", argc);
 
-	if (argc >= 4 && (argc - 1) % 3 == 0)
+	if (argc >= 6 && (argc - 3) % 3 == 0)
 		{
+			if (strcmp(argv[argc - 2], "-k") != 0)
+			{
+				printf("Expected -k before key\n");
+				return 1;
+			}
+
+			if (is_number(argv[argc - 1]) == 0)
+			{
+				printf("Invalid key\n");
+				return 1;
+			}
+
+			int key = atoi(argv[argc - 1]);
+			printf("key = %d\n", key);
+
 			int i = 1;
-			while (i < argc)
+			while (i < argc - 2)
 		{
 		printf("argv[1] = %s\n", argv[i]);
 		printf("argv[2] = %s\n", argv[i + 1]);
@@ -72,19 +88,21 @@ int main(int argc, char *argv[])
 
 		char operation = argv[i + 1][0];
 
+		int result = 0;
+
 		if (operation == '+')
 		{
-			printf("result = %d\n", sum(a, b));
+			result = sum(a, b);
 		}
 
 		else if (operation == '-') 
 		{
-			printf("result = %d\n", a - b);
+			result = a - b;			
 		}
 
 		else if (operation == '*')
 		{
-			printf("result = %d\n", a * b);
+			result = a * b;
 		}
 
 		else if (operation == '%')
@@ -92,17 +110,23 @@ int main(int argc, char *argv[])
 			if (b == 0)
 			{
 			printf("Error division by zero \n");
+			return 1;
 			}
+
 			else
 			{
-				printf("result = %d\n", a % b);
+				result = a % b;
 			}
 		}
 
 		else 
 		{
 			printf("Unknown operation\n");
+			return 1;
 		}
+
+		printf("result = %d\n", result);
+		printf("Decoded character = %c\n", result - key);
 
 		i = i + 3;
 		}
