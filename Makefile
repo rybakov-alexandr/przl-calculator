@@ -9,7 +9,10 @@ args.o: args.c calc.h
 calc.o: calc.c calc.h
 	gcc $(CFLAGS) -c calc.c -o calc.o
 
-.PHONY: clean
+.PHONY: clean run
 
 clean:
 	rm -f args.o calc.o args.exe
+
+run: args.exe
+	./args.exe 41 + 33 111 - 8 22 '*' 5 221 % 111 100 + 13 -k 2
