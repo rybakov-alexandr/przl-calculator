@@ -27,3 +27,12 @@ int is_number(char text[])
     return 1;
 }
 
+int subtract(int a, int b)
+{
+	return a - b;
+}
+
+int multiply(int a, int b)
+{
+	return a * b;
+}

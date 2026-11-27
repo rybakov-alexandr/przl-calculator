@@ -3,5 +3,7 @@
 
 int sum(int a, int b);
 int is_number(char text[]);
+int subtract(int a, int b);
+int multiply(int a, int b);
 
 #endif
